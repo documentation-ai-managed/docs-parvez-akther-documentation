@@ -1,0 +1,75 @@
+---
+title: Introduction
+description: Overview of ThriveDesk and its core capabilities
+---
+
+## Getting Started
+
+ThriveDesk is a customer helpdesk software solution that provides a simple and affordable way for small businesses to manage customer support. It offers a single app for both live chat and email, enabling teams to work more efficiently and boost customer satisfaction. With AI-powered features like smart replies, prioritization, and labeling, ThriveDesk streamlines the support process and enhances customer happiness.
+
+<Columns cols={3}>
+  <Card title="Live Chat" icon="message-square" href="#">
+    Manage real-time customer conversations seamlessly.
+  </Card>
+  <Card title="Email Support" icon="mail" href="#">
+    Handle email tickets with AI assistance.
+  </Card>
+  <Card title="AI Features" icon="zap" href="#">
+    Use smart replies and prioritization to improve efficiency.
+  </Card>
+</Columns>
+
+## Key Features
+
+ThriveDesk integrates live chat and email support into one platform, making it easy for teams to collaborate. The AI-powered features help prioritize tickets and suggest responses, reducing response times and increasing customer satisfaction.
+
+<Tabs>
+  <Tab title="Setup" icon="settings">
+    Start by connecting your channels and configuring your helpdesk.
+  </Tab>
+  <Tab title="Integration" icon="plug">
+    Integrate with your website and other tools.
+  </Tab>
+</Tabs>
+
+<Callout kind="info">For best results, enable AI features in your settings to automate routine tasks.</Callout>
+
+<Steps>
+  <Step title="Sign Up" icon="user">
+    Create your account on ThriveDesk.
+  </Step>
+  <Step title="Connect Channels" icon="link">
+    Link your live chat and email.
+  </Step>
+  <Step title="Configure AI" icon="cpu">
+    Set up smart replies and prioritization.
+  </Step>
+</Steps>
+
+<Expandable title="Common Questions" default-open="false">
+  <ExpandableGroup>
+    <Expandable title="What is ThriveDesk?" default-open="false">
+      ThriveDesk is a helpdesk software for small businesses.
+    </Expandable>
+    <Expandable title="How does AI work?" default-open="false">
+      AI suggests responses and prioritizes tickets.
+    </Expandable>
+  </ExpandableGroup>
+</Expandable>
+
+## API Overview
+
+Access ThriveDesk programmatically via our API.
+
+<CodeGroup tabs="JavaScript,Python">
+  ````javascript
+const response = await fetch('/api/tickets');
+const tickets = await response.json();
+console.log(tickets);
+````
+  ````python
+import requests
+response = requests.get('/api/tickets')
+print(response.json())
+````
+</CodeGroup>

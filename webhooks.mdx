@@ -1,0 +1,79 @@
+---
+title: Webhooks
+description: Set up webhooks to receive real-time notifications
+---
+
+## Introduction
+
+Webhooks allow ThriveDesk to send real-time notifications to your application when events occur. This enables seamless integration and automation.
+
+<Callout kind="info">Webhooks use POST requests to deliver event data.</Callout>
+
+<Steps>
+  <Step title="Create Webhook" icon="link">
+    In your dashboard, go to webhooks and create a new one.
+  </Step>
+  <Step title="Set URL" icon="globe">
+    Provide the endpoint URL for receiving events.
+  </Step>
+  <Step title="Select Events" icon="bell">
+    Choose which events to subscribe to.
+
+    <CodeGroup tabs="JSON">
+      ````json
+      {
+        "event": "ticket.created",
+        "data": {
+          "id": "123",
+          "subject": "New ticket",
+          "customer_email": "user@example.com"
+        }
+      }
+      ````
+    </CodeGroup>
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Ticket Events" icon="file-text">
+    Events related to tickets.
+  </Tab>
+  <Tab title="Chat Events" icon="message-square">
+    Events for live chat.
+  </Tab>
+</Tabs>
+
+<ParamField body="url" param-type="string" required="true">
+  The webhook endpoint URL.
+</ParamField>
+
+<ParamField body="events" param-type="array" required="true">
+  List of events to subscribe to.
+</ParamField>
+
+<ExpandableGroup>
+  <Expandable title="Security" default-open="false">
+    Verify webhook signatures to ensure authenticity.
+  </Expandable>
+  <Expandable title="Retries" default-open="false">
+    Webhooks retry failed deliveries up to 3 times.
+  </Expandable>
+</ExpandableGroup>
+
+## Example Payload
+
+Here's a sample webhook payload for a new ticket.
+
+<Response tabs="Example" show-lines="true">
+  ```json
+  {
+    "event": "ticket.created",
+    "timestamp": "2024-01-01T00:00:00Z",
+    "data": {
+      "ticket_id": "123",
+      "subject": "Help needed",
+      "priority": "high"
+    }
+  }
+  ```
+</Response>

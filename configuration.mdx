@@ -1,0 +1,74 @@
+---
+title: Configuration
+description: Configure ThriveDesk for optimal performance
+---
+
+## Basic Setup
+
+Configuring ThriveDesk involves setting up your channels, AI settings, and team preferences. This guide walks you through the essential configuration steps.
+
+<Columns cols={2}>
+  <Card title="Channel Setup" icon="settings" href="#">
+    Connect live chat and email channels.
+  </Card>
+  <Card title="AI Configuration" icon="cpu" href="#">
+    Enable smart features.
+  </Card>
+</Columns>
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Log in and navigate to the settings page.
+  </Step>
+  <Step title="Configure Channels" icon="mail">
+    Add your email and live chat integrations.
+
+    <CodeGroup tabs="JSON">
+      ````json
+      {
+        "channels": [
+          {
+            "type": "email",
+            "address": "support@yourdomain.com"
+          },
+          {
+            "type": "chat",
+            "widget_id": "widget123"
+          }
+        ]
+      }
+      ````
+    </CodeGroup>
+  </Step>
+  <Step title="Enable AI" icon="zap">
+    Turn on prioritization and smart replies.
+  </Step>
+</Steps>
+
+<Callout kind="tip">Test your configuration with a sample ticket to ensure everything works.</Callout>
+
+<Tabs>
+  <Tab title="Email Settings" icon="mail">
+    Configure email templates and auto-replies.
+  </Tab>
+  <Tab title="Chat Settings" icon="message-square">
+    Set up chat widget appearance.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Options" default-open="false">
+  Customize workflows and integrations.
+
+  <ParamField body="workflows" param-type="object" required="false">
+    Define custom ticket workflows.
+  </ParamField>
+</Expandable>
+
+## Troubleshooting
+
+If configuration fails, check your API keys and permissions.
+
+| Issue | Solution |
+|-------|----------|
+| Channel not connecting | Verify credentials |
+| AI not responding | Check settings |

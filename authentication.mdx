@@ -1,0 +1,83 @@
+---
+title: Authentication
+description: Learn how to authenticate with ThriveDesk API
+---
+
+## Overview
+
+Authentication is crucial for secure access to ThriveDesk's API. We use API keys and OAuth for different authentication methods. This page explains how to set up and use authentication effectively.
+
+<Callout kind="info">Always keep your API keys secure and never share them publicly.</Callout>
+
+<Tabs>
+  <Tab title="API Key" icon="key">
+    Use API keys for simple authentication.
+
+    <Steps>
+      <Step title="Generate Key" icon="settings">
+        Go to settings and generate an API key.
+      </Step>
+      <Step title="Include in Headers" icon="file-text">
+        Add the key to your request headers.
+
+        ````javascript
+const headers = {
+  'Authorization': 'Bearer YOUR_API_KEY',
+  'Content-Type': 'application/json'
+};
+
+const response = await fetch('/api/tickets', { headers });
+````
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="OAuth" icon="lock">
+    For advanced integrations, use OAuth.
+
+    <Expandable title="OAuth Flow" default-open="false">
+      1. Redirect users to authorization URL.
+      2. Handle the callback with access token.
+      3. Use token in API requests.
+    </Expandable>
+  </Tab>
+</Tabs>
+
+<Request tabs="cURL" show-lines="true">
+  ```bash
+  curl -H "Authorization: Bearer YOUR_API_KEY" \
+       https://api.thrivedesk.com/v1/tickets
+  ```
+</Request>
+
+<Response tabs="200" show-lines="false">
+  ```json
+  {
+    "tickets": [
+      {
+        "id": "123",
+        "subject": "Issue with login",
+        "status": "open"
+      }
+    ]
+  }
+  ```
+</Response>
+
+<ParamField path="api_key" param-type="string" required="true">
+  Your API key for authentication.
+</ParamField>
+
+## Best Practices
+
+- Rotate API keys regularly.
+- Use HTTPS for all requests.
+- Monitor API usage in your dashboard.
+
+<ExpandableGroup>
+  <Expandable title="Troubleshooting Auth Errors" default-open="false">
+    Common issues: Invalid key, expired token, wrong endpoint.
+  </Expandable>
+  <Expandable title="Security Tips" default-open="false">
+    Store keys in environment variables, not code.
+  </Expandable>
+</ExpandableGroup>
